@@ -43,6 +43,9 @@ Angular templates (`*.component.html`) in Winc.
   with `ngserver` looked up in `node_modules/.bin` first (then `PATH`).
 - On a remote host, `node` and the project's `node_modules` must exist on that
   host; the plugin runs the command there.
+- When `@angular/language-server` is not installed in the project, Winc shows
+  “ngserver” wasn’t found with the install command (`npm i -D @angular/language-server`)
+  and a link to the package page.
 - Angular's inlay hints (such as `: string | undefined`) can clutter templates.
   To hide them, add this to `config.json`:
 

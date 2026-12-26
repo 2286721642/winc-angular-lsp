@@ -1,5 +1,6 @@
 {
   "plugin.name": "Angular 语言服务",
   "plugin.description": "通过项目中的 @angular/language-server 为 Angular 模板（*.component.html）提供语言服务器支持。",
-  "requires.node": "未找到 Node.js。请在运行项目的主机上安装 Node.js，并确保 PATH 中有 node。"
+  "requires.node": "未找到 Node.js。请在运行项目的主机上安装 Node.js，并确保 PATH 中有 node。",
+  "requires.ngserver": "请在项目所在主机上为这个项目安装 Angular 语言服务器：npm i -D @angular/language-server（或 pnpm、yarn、bun 的等效命令），然后重新打开文件。"
 }

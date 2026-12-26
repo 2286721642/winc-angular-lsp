@@ -1,5 +1,6 @@
 {
   "plugin.name": "Angular Language Service",
   "plugin.description": "Angular language server for Angular templates (*.component.html), using @angular/language-server installed in the project.",
-  "requires.node": "Node.js was not found. Install Node.js on the machine that runs the project and make sure node is on PATH."
+  "requires.node": "Node.js was not found. Install Node.js on the machine that runs the project and make sure node is on PATH.",
+  "requires.ngserver": "Install the Angular language server in this project on the host that runs it: npm i -D @angular/language-server (or the pnpm, yarn or bun equivalent), then reopen the file."
 }

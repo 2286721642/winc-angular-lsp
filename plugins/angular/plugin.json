@@ -17,6 +17,11 @@
       "program": "node",
       "message": "%requires.node%",
       "url": "https://nodejs.org/en/download"
+    },
+    {
+      "program": "ngserver",
+      "message": "%requires.ngserver%",
+      "url": "https://www.npmjs.com/package/@angular/language-server"
     }
   ],
   "contributes": {

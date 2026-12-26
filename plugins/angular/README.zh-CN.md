@@ -37,6 +37,9 @@
 - Winc 以项目根为工作目录启动服务器：`ngserver --stdio --tsProbeLocations node_modules --ngProbeLocations node_modules`，
   `ngserver` 先在 `node_modules/.bin` 里找，找不到再查 `PATH`。
 - 项目在远端时，`node` 和项目的 `node_modules` 必须在远端主机上，插件就在远端运行命令。
+- 项目里没有安装 `@angular/language-server` 时，Winc 会提示「未找到「ngserver」」，
+  正文是安装指引（`npm i -D @angular/language-server`），并带一个打开
+  `@angular/language-server` npm 页面的按钮。
 - Angular 的内联提示（例如 `: string | undefined`）会让模板显得拥挤，可以在 `config.json` 里关掉：
 
   ```json
