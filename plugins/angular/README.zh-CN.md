@@ -27,15 +27,15 @@
 
 1. 在 Winc 中打开 **设置 › 插件 › 添加插件**，选择 **Git 地址** 或本仓库的
    `plugins/angular` 目录。
-2. 启用插件，按提示批准 `node` 进程权限。
+2. 启用插件，按提示批准 `ngserver` 进程权限。
 3. 打开任意 `.component.html` 文件。
 
 ## 说明
 
 - `config.json` 里配置的命令优先于插件。如果已经写了 `lsp.commands.angular`
   （或 `remote.hosts.<主机>.lspCommands.angular`），删掉它，插件才会接管。
-- Winc 以项目根为工作目录启动服务器：
-  `node node_modules/@angular/language-server/bin/ngserver --stdio --tsProbeLocations node_modules --ngProbeLocations node_modules`。
+- Winc 以项目根为工作目录启动服务器：`ngserver --stdio --tsProbeLocations node_modules --ngProbeLocations node_modules`，
+  `ngserver` 先在 `node_modules/.bin` 里找，找不到再查 `PATH`。
 - 项目在远端时，`node` 和项目的 `node_modules` 必须在远端主机上，插件就在远端运行命令。
 - Angular 的内联提示（例如 `: string | undefined`）会让模板显得拥挤，可以在 `config.json` 里关掉：
 
@@ -43,7 +43,7 @@
   {
     "lsp": {
       "servers": {
-        "node": {
+        "ngserver": {
           "settings": {
             "editor": { "inlayHints": { "enabled": false } }
           }
@@ -53,4 +53,4 @@
   }
   ```
 
-  `lsp.servers` 按程序名索引（这里是 `node`），因为插件通过 `node` 启动服务器。
+  `lsp.servers` 按程序名索引（这里是 `ngserver`）。

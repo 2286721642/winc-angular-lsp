@@ -10,7 +10,7 @@
   "description": "%plugin.description%",
   "platforms": ["macos", "linux", "windows"],
   "permissions": [
-    { "kind": "process", "command": "node" }
+    { "kind": "process", "command": "ngserver" }
   ],
   "requires": [
     {
@@ -23,15 +23,15 @@
     "languageServers": [
       {
         "language": "angular",
-        "command": "node",
+        "command": "ngserver",
         "args": [
-          "node_modules/@angular/language-server/bin/ngserver",
           "--stdio",
           "--tsProbeLocations",
           "node_modules",
           "--ngProbeLocations",
           "node_modules"
-        ]
+        ],
+        "localBin": ["node_modules/.bin"]
       }
     ]
   }

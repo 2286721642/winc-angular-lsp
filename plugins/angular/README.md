@@ -30,7 +30,7 @@ Angular templates (`*.component.html`) in Winc.
 
 1. In Winc, open **Settings › Plugins › Add plugin** and choose **Git URL** or
    the `plugins/angular` folder of this repository.
-2. Enable the plugin and approve the `node` process permission when prompted.
+2. Enable the plugin and approve the `ngserver` process permission when prompted.
 3. Open a `.component.html` file.
 
 ## Notes
@@ -38,8 +38,9 @@ Angular templates (`*.component.html`) in Winc.
 - A command configured in `config.json` takes precedence over the plugin. If
   `lsp.commands.angular` (or `remote.hosts.<host>.lspCommands.angular`) is set,
   remove it to let the plugin start the server.
-- Winc starts the server with the project root as working directory:
-  `node node_modules/@angular/language-server/bin/ngserver --stdio --tsProbeLocations node_modules --ngProbeLocations node_modules`.
+- Winc starts the server with the project root as working directory. The
+  command is `ngserver --stdio --tsProbeLocations node_modules --ngProbeLocations node_modules`,
+  with `ngserver` looked up in `node_modules/.bin` first (then `PATH`).
 - On a remote host, `node` and the project's `node_modules` must exist on that
   host; the plugin runs the command there.
 - Angular's inlay hints (such as `: string | undefined`) can clutter templates.
@@ -49,7 +50,7 @@ Angular templates (`*.component.html`) in Winc.
   {
     "lsp": {
       "servers": {
-        "node": {
+        "ngserver": {
           "settings": {
             "editor": { "inlayHints": { "enabled": false } }
           }
@@ -59,5 +60,4 @@ Angular templates (`*.component.html`) in Winc.
   }
   ```
 
-  `lsp.servers` is keyed by the program name (`node`), because the plugin
-  starts the server through `node`.
+  `lsp.servers` is keyed by the program name (`ngserver`).
