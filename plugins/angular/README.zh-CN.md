@@ -27,7 +27,7 @@
 
 1. 在 Winc 中打开 **设置 › 插件 › 添加插件**，选择 **Git 地址** 或本仓库的
    `plugins/angular` 目录。
-2. 启用插件，按提示批准 `ngserver` 进程权限。
+2. 启用插件，按提示批准进程权限。
 3. 打开任意 `.component.html` 文件。
 
 ## 说明
@@ -38,8 +38,13 @@
   `ngserver` 先在 `node_modules/.bin` 里找，找不到再查 `PATH`。
 - 项目在远端时，`node` 和项目的 `node_modules` 必须在远端主机上，插件就在远端运行命令。
 - 项目里没有安装 `@angular/language-server` 时，Winc 会提示「未找到「ngserver」」，
-  正文是安装指引（`npm i -D @angular/language-server`），并带一个打开
-  `@angular/language-server` npm 页面的按钮。
+  正文是安装指引（`npm i -D @angular/language-server`）。
+- 在 macOS、Linux 上，提示里还有一个「安装」按钮：它在项目根目录执行插件命令，
+  按锁文件自动选择包管理器（`pnpm-lock.yaml` → pnpm，`yarn.lock` → yarn，
+  `bun.lockb` 或 `bun.lock` → bun，否则 npm）。
+- Windows 上只显示文字提示，没有该按钮。
+- 因为安装命令用 shell 按锁文件分支，插件的进程权限是 `process`（允许启动任意程序），
+  而不是只允许 `ngserver`。
 - Angular 的内联提示（例如 `: string | undefined`）会让模板显得拥挤，可以在 `config.json` 里关掉：
 
   ```json

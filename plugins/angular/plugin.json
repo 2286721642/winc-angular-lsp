@@ -9,9 +9,7 @@
   "winc": ">=0.3.1030",
   "description": "%plugin.description%",
   "platforms": ["macos", "linux", "windows"],
-  "permissions": [
-    { "kind": "process", "command": "ngserver" }
-  ],
+  "permissions": ["process"],
   "requires": [
     {
       "program": "node",
@@ -21,10 +19,20 @@
     {
       "program": "ngserver",
       "message": "%requires.ngserver%",
-      "url": "https://www.npmjs.com/package/@angular/language-server"
+      "install": "install-ngserver"
     }
   ],
   "contributes": {
+    "commands": [
+      {
+        "id": "install-ngserver",
+        "title": "%command.install%",
+        "platforms": ["macos", "linux"],
+        "command": "if [ -f pnpm-lock.yaml ]; then pnpm add -D @angular/language-server; elif [ -f yarn.lock ]; then yarn add -D @angular/language-server; elif [ -f bun.lockb ] || [ -f bun.lock ]; then bun add -D @angular/language-server; else npm i -D @angular/language-server; fi",
+        "cwd": "${project:root}",
+        "in": "terminal"
+      }
+    ],
     "languageServers": [
       {
         "language": "angular",

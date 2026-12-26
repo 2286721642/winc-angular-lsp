@@ -30,7 +30,7 @@ Angular templates (`*.component.html`) in Winc.
 
 1. In Winc, open **Settings › Plugins › Add plugin** and choose **Git URL** or
    the `plugins/angular` folder of this repository.
-2. Enable the plugin and approve the `ngserver` process permission when prompted.
+2. Enable the plugin and approve the process permission when prompted.
 3. Open a `.component.html` file.
 
 ## Notes
@@ -44,8 +44,14 @@ Angular templates (`*.component.html`) in Winc.
 - On a remote host, `node` and the project's `node_modules` must exist on that
   host; the plugin runs the command there.
 - When `@angular/language-server` is not installed in the project, Winc shows
-  “ngserver” wasn’t found with the install command (`npm i -D @angular/language-server`)
-  and a link to the package page.
+  “ngserver” wasn’t found with the install command (`npm i -D @angular/language-server`).
+- On macOS and Linux it also offers an “Install” button that runs a plugin command in the
+  project root and chooses the package manager from the lockfile
+  (`pnpm-lock.yaml` → pnpm, `yarn.lock` → yarn, `bun.lockb` or `bun.lock` → bun,
+  otherwise npm).
+- Windows only shows the text hint.
+- Because the install command uses a shell branch on the lockfile, the plugin’s
+  process permission is `process` (start any program) instead of only `ngserver`.
 - Angular's inlay hints (such as `: string | undefined`) can clutter templates.
   To hide them, add this to `config.json`:
 
