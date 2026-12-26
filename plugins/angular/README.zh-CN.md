@@ -1,4 +1,4 @@
-# Angular 语言服务（Winc 插件 `2286721642.angular`）
+# Angular 语言服务（Winc 插件 `2286721642.winc-angular-lsp`）
 
 [English](README.md)
 

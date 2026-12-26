@@ -1,4 +1,4 @@
-# Angular Language Service (Winc plugin `2286721642.angular`)
+# Angular Language Service (Winc plugin `2286721642.winc-angular-lsp`)
 
 [中文](README.zh-CN.md)
 

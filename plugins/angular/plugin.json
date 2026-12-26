@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "type": "declarative",
   "license": "MIT",
-  "id": "2286721642.angular",
+  "id": "2286721642.winc-angular-lsp",
   "name": "%plugin.name%",
   "version": "0.1.0",
   "winc": ">=0.3.1030",
